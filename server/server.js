@@ -1,27 +1,16 @@
 const express = require("express");
 const path = require("path");
-const fs = require("fs");
 
 const app = express();
 
-const moviesData = JSON.parse(
-  fs.readFileSync(path.join(__dirname, "movies_metadata.json"), "utf-8")
-);
-
 app.get("/api/ping", (request, response) => {
+  console.log("❇️ Received GET request to /api/ping");
   response.send("pong!");
 });
 
 app.get("/api/movies", (request, response) => {
   console.log("❇️ Received GET request to /api/movies");
-  response.json({ data: moviesData });
-});
-
-app.get("/api/movies/:id", (request, response) => {
-  console.log("❇️ Received GET request to /api/movies/:id");
-  const movie = moviesData.find(m => String(m.id) === String(request.params.id));
-  if (!movie) return response.status(404).json({ error: "Movie not found" });
-  response.json({ data: movie });
+  response.json({ data: [{ id: 1, name: '1' }, { id: 2, name: '2' }] });
 });
 
 let port;
